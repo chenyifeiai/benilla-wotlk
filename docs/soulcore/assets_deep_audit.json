@@ -1,0 +1,448 @@
+{
+  "dbc_fallback_rescue": {
+    "DBFilesClient\\Map.dbc": {
+      "rows": 148,
+      "zhcn_non_empty_cells": 162,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\AreaTable.dbc": {
+      "rows": 2320,
+      "zhcn_non_empty_cells": 2320,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\BarberShopStyle.dbc": {
+      "rows": 547,
+      "zhcn_non_empty_cells": 517,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\DungeonEncounter.dbc": {
+      "rows": 623,
+      "zhcn_non_empty_cells": 623,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\Faction.dbc": {
+      "rows": 402,
+      "zhcn_non_empty_cells": 485,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\LFGDungeons.dbc": {
+      "rows": 206,
+      "zhcn_non_empty_cells": 210,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\MapDifficulty.dbc": {
+      "rows": 200,
+      "zhcn_non_empty_cells": 72,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\Spell.dbc": {
+      "rows": 50187,
+      "zhcn_non_empty_cells": 104162,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\TalentTab.dbc": {
+      "rows": 33,
+      "zhcn_non_empty_cells": 33,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    },
+    "DBFilesClient\\WorldSafeLocs.dbc": {
+      "rows": 696,
+      "zhcn_non_empty_cells": 696,
+      "rescued_cells_en_fallback": 0,
+      "rescued_rows": 0,
+      "samples": []
+    }
+  },
+  "islandgeneric_wdt_adt": {
+    "total_files": 99,
+    "wdt": {
+      "World\\Maps\\islandgeneric\\islandgeneric.wdt": {
+        "top_chunk": "MVER",
+        "version": 18,
+        "size_field": 4
+      }
+    },
+    "adt_count": 49,
+    "adt_sampled_headers": {
+      "MVER_v18": 10
+    }
+  },
+  "m2_version_samples": {
+    "patch-T.MPQ": {
+      "MD20_v264": 50
+    },
+    "patch-M.MPQ": {
+      "MD20_v264": 50
+    },
+    "patch-C.MPQ": {
+      "MD20_v264": 50
+    },
+    "patch-R.MPQ": {
+      "MD20_v264": 15
+    }
+  },
+  "blp_magic_samples": {
+    "patch-T.MPQ": {
+      "BLP2_t1": 50
+    },
+    "patch-M.MPQ": {
+      "BLP2_t1": 50
+    },
+    "patch-C.MPQ": {
+      "BLP2_t1": 50
+    },
+    "patch-R.MPQ": {
+      "BLP2_t1": 50
+    }
+  },
+  "addon_real_missing_method_candidates": [
+    {
+      "method": "ClearSetDetail",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "EnableOutfitSaveButton",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "GetGUIDLow",
+      "addons": [
+        "AIO_Client"
+      ]
+    },
+    {
+      "method": "GetLibrary",
+      "addons": [
+        "AIO_Client"
+      ]
+    },
+    {
+      "method": "GetSetCollectedCount",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "GetShownLooks",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "GetSlotGlowFrame",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "HasMsg",
+      "addons": [
+        "AIO_Client"
+      ]
+    },
+    {
+      "method": "HideAnchor",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "HidePlayerItemsAnimation",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "HideSlotGlow",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "HideTilePreviews",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "IsIllusionSlot",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "IsItemCollected",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "IsOutfitAppearanceCompatible",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "IsServerMessage",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "IsSetPieceCompatibleWithEquipped",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "IsWeaponSlot",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "Refresh",
+      "addons": [
+        "Journal"
+      ]
+    },
+    {
+      "method": "RefreshItemsView",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "RefreshPendingGlows",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "RefreshPreviewModel",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "RefreshStagedSlotIcons",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "RegisterPlacementFrame",
+      "addons": [
+        "WarbandCamp"
+      ]
+    },
+    {
+      "method": "Send",
+      "addons": [
+        "AIO_Client"
+      ]
+    },
+    {
+      "method": "SendBroadcastMessage",
+      "addons": [
+        "AIO_Client"
+      ]
+    },
+    {
+      "method": "SetBackpacksTabActive",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetContentHeight",
+      "addons": [
+        "Journal"
+      ]
+    },
+    {
+      "method": "SetFormsTabActive",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetIllusionsTabActive",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetItem",
+      "addons": [
+        "Journal"
+      ]
+    },
+    {
+      "method": "SetLookTooltip",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetMissingShade",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetSelected",
+      "addons": [
+        "Journal"
+      ]
+    },
+    {
+      "method": "SetSlotTypeFilter",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetTabLook",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "SetTileLook",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowAnchor",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowBackpacksView",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowFormsView",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowIllusionsView",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowLookTooltip",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowPreview",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowSetsView",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShowSlotGlow",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "ShownLooksChanged",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "Start",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "StartNewTransmogAlertAnimation",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "TryBackpack",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "TryForm",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "TryIllusion",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "UpdateFilterButtons",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "UpdateScript",
+      "addons": [
+        "WarbandCamp"
+      ]
+    },
+    {
+      "method": "UpdateSetList",
+      "addons": [
+        "Transmog"
+      ]
+    },
+    {
+      "method": "UpdateSlotGlow",
+      "addons": [
+        "Transmog"
+      ]
+    }
+  ]
+}
