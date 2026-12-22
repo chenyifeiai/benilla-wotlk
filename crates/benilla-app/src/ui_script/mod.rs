@@ -133,6 +133,8 @@ pub(crate) struct UiKeyboardCapture {
     /// The arrows fall through: the focused box is in alt-arrow mode and ALT is up, so the
     /// reference declines them and the world frame runs their bindings.
     pub(crate) arrows_fall_through: bool,
+    /// True while an OS IME is actively composing preedit text (Pinyin candidates open).
+    pub(crate) ime_composing: bool,
 }
 
 /// A left press claimed for a payload drop: it settles as a [`crate::target::WorldDropClick`].

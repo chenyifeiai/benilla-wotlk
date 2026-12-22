@@ -448,6 +448,8 @@ pub(crate) enum Taken {
     /// each a mouse-up of its own at the clock as it goes (`0x4800f0` at `0x480170`, `0x47ff10` at
     /// `0x480117`).
     CaptureLost,
+    /// An OS IME event (preedit / commit / enabled / disabled) for CJK text input.
+    Ime(bevy::window::Ime),
 }
 
 /// The modifier keys by side as the pass dispatches each message, the reference's word
@@ -612,6 +614,7 @@ fn taken_in_order(keys: Vec<KeyboardInput>, p: &mut DispatchInputs) -> Vec<Taken
                 WindowEvent::CursorMoved(m) => push_pointer(&mut out, Some(m.position)),
                 WindowEvent::CursorLeft(_) => push_pointer(&mut out, None),
                 WindowEvent::WindowFocused(f) if !f.focused => out.push(Taken::CaptureLost),
+                WindowEvent::Ime(ime) => out.push(Taken::Ime(ime.clone())),
                 _ => {}
             }
         }
@@ -865,8 +868,8 @@ pub(crate) fn run_input_pass(
         }
         let ev = match taken {
             Taken::Key(ev) => ev,
-            // A pointer move's only handler is the UI's (`0x4945a0`).
-            Taken::Pointer(_) | Taken::CaptureLost => continue,
+            // A pointer move's or IME event's only handler is the UI's.
+            Taken::Pointer(_) | Taken::CaptureLost | Taken::Ime(_) => continue,
             Taken::Look(delta) => {
                 // The relative move's handler (`0x5fba60` at `0x512ce7`) stores its time
                 // (`0x494775`), turns the look and syncs the body to it (`0x6023d0` at

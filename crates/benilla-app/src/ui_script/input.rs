@@ -79,7 +79,7 @@ pub(crate) struct UiInputParams<'w, 's> {
         'w,
         's,
         (
-            &'static Window,
+            &'static mut Window,
             Option<&'static bevy::window::RawHandleWrapper>,
         ),
         With<PrimaryWindow>,
@@ -309,8 +309,23 @@ impl UiWalk {
     /// mode (`ignoreArrows`, set on the chat box at `ChatFrame.xml:21`) passes on unless ALT is
     /// held, its handler returning 0 so the binding runs at the world frame.
     fn gate_keyboard(&self, p: &mut UiInputParams) {
-        p.capture.typing = self.script.has_keyboard_focus();
+        let typing = self.script.has_keyboard_focus();
+        p.capture.typing = typing;
         p.capture.arrows_fall_through = !self.mods.alt && self.script.editbox_alt_arrow_mode();
+        if !typing {
+            p.capture.ime_composing = false;
+        }
+        if let Ok((mut window, _)) = p.window.single_mut() {
+            if window.ime_enabled != typing {
+                window.ime_enabled = typing;
+                if typing {
+                    // Place IME candidate popup near the lower-left chat input area by default.
+                    let w = window.width();
+                    let h = window.height();
+                    window.ime_position = Vec2::new((w * 0.08).max(40.0), (h * 0.85).max(80.0));
+                }
+            }
+        }
     }
 
     /// The lowest button the event layer's word holds (`0x480100`-`0x480105`), which a capture
@@ -449,6 +464,25 @@ impl UiWalk {
                 last_lua!(|s| wheel_notches(s, whole, x, y));
             }
             Taken::Key(ref ev) => return self.key(world, inputs, ev),
+            Taken::Ime(ref ime) => {
+                use bevy::window::Ime;
+                match ime {
+                    Ime::Enabled => {}
+                    Ime::Disabled => {
+                        p.capture.ime_composing = false;
+                    }
+                    Ime::Preedit(text, _) => {
+                        p.capture.ime_composing = !text.is_empty();
+                    }
+                    Ime::Commit(text) => {
+                        p.capture.ime_composing = false;
+                        if !text.is_empty() && p.capture.typing {
+                            return last_lua!(|s| s.char_input(text));
+                        }
+                    }
+                }
+                return p.capture.typing;
+            }
         }
         false
     }
@@ -507,6 +541,26 @@ impl UiWalk {
                 last_lua!(|s| s.key_up(&name));
             }
             return false;
+        }
+        // While an OS IME is actively composing preedit text (e.g., selecting Pinyin candidates),
+        // swallow editing/navigation keys so Enter/Escape/Backspace/Tab/Arrows do not prematurely
+        // submit chat, close the EditBox, or delete already-committed text.
+        if p.capture.ime_composing
+            && matches!(
+                ev.key_code,
+                KeyCode::Enter
+                    | KeyCode::NumpadEnter
+                    | KeyCode::Escape
+                    | KeyCode::Tab
+                    | KeyCode::Backspace
+                    | KeyCode::Delete
+                    | KeyCode::ArrowLeft
+                    | KeyCode::ArrowRight
+                    | KeyCode::ArrowUp
+                    | KeyCode::ArrowDown
+            )
+        {
+            return true;
         }
         let mut eaten = false;
         // Dispatched unconditionally: unfocused, they fall through to the camera and turn keys.

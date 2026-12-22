@@ -11,6 +11,22 @@ pub(super) const CLIENT_FONTS: &[&str] = &[
     "Fonts\\SKURRI.TTF",
 ];
 
+/// Optional CJK client TTF paths shipped in `zhCN` / `zhTW` WotLK installs. Any that exist in the
+/// patch chain are registered silently so Chinese text shapes even when an addon asks for a Latin
+/// face such as `FRIZQT__.TTF`.
+pub(super) const CJK_FALLBACK_FONTS: &[&str] = &[
+    "Fonts\\ZYKai_T.TTF",
+    "Fonts\\ZYHei.TTF",
+    "Fonts\\ZYKai_C.TTF",
+    "Fonts\\ARKai_T.TTF",
+    "Fonts\\ARHei.TTF",
+    "Fonts\\ARKai_C.TTF",
+    "Fonts\\bHEI00M.TTF",
+    "Fonts\\bHEI01B.TTF",
+    "Fonts\\bKAI00M.TTF",
+    "Fonts\\bLEI00D.TTF",
+];
+
 /// The face's ascender as a fraction of the em, `hhea.asc / (hhea.asc + |hhea.desc|)`, off the raw
 /// sfnt bytes. The reference puts the baseline at `cellTop + round(em · ratio)` (`[font+0x17c]`,
 /// reaching the placement kernel); FreeType's scaled ascender (`asc/upem`: 0.965 for Friz, where

@@ -76,13 +76,62 @@ fn split_pieces(pieces: &[ColorRun], at: usize) -> (Vec<ColorRun>, Vec<ColorRun>
     (head, tail)
 }
 
+/// Whether `ch` is a CJK ideograph or fullwidth character that can break cleanly without spaces.
+fn is_cjk_char(ch: char) -> bool {
+    matches!(
+        ch,
+        '\u{3040}'..='\u{30FF}' // Hiragana / Katakana
+            | '\u{3400}'..='\u{4DBF}' // CJK Extension A
+            | '\u{4E00}'..='\u{9FFF}' // CJK Unified Ideographs
+            | '\u{F900}'..='\u{FAFF}' // CJK Compatibility Ideographs
+            | '\u{FF00}'..='\u{FFEF}' // Halfwidth and Fullwidth Forms
+    )
+}
+
+/// Opening CJK punctuation that should not dangle alone at the end of a line.
+fn is_cjk_no_line_end(ch: char) -> bool {
+    matches!(
+        ch,
+        '（' | '【' | '《' | '〈' | '「' | '『' | '“' | '‘' | '［' | '｛'
+    )
+}
+
+/// Closing CJK punctuation that should not start a wrapped line alone.
+fn is_cjk_no_line_start(ch: char) -> bool {
+    matches!(
+        ch,
+        '，' | '。'
+            | '、'
+            | '；'
+            | '：'
+            | '！'
+            | '？'
+            | '）'
+            | '】'
+            | '》'
+            | '〉'
+            | '」'
+            | '』'
+            | '”'
+            | '’'
+            | '］'
+            | '｝'
+            | '…'
+            | '—'
+    )
+}
+
 /// Split a markup line's runs into [`WrapWord`]s; whitespace leading the line rides the first
-/// word's `lead` and drops at emit. Only whitespace ends a word: a colour or link boundary splits
-/// [pieces](WrapWord::pieces), never words, so `[Chipped Claw]x2.` never wraps before the `x`.
+/// word's `lead` and drops at emit. Only whitespace ends a Latin word: a colour or link boundary
+/// splits [pieces](WrapWord::pieces), never words, so `[Chipped Claw]x2.` never wraps before the
+/// `x`. CJK ideographs break cleanly between characters while keeping opening/closing punctuation
+/// attached to their neighbor.
 pub(super) fn tokenize_words(line: &[ColorRun]) -> Vec<WrapWord> {
     let mut words: Vec<WrapWord> = Vec::new();
     let mut cur: Vec<ColorRun> = Vec::new();
     let mut lead = String::new();
+    let mut prev_cjk_open = false;
+    let mut prev_cjk_breakable = false;
     for run in line {
         for ch in run.text.chars() {
             if ch.is_whitespace() {
@@ -93,8 +142,44 @@ pub(super) fn tokenize_words(line: &[ColorRun]) -> Vec<WrapWord> {
                     });
                 }
                 lead.push(ch);
-            } else {
+                prev_cjk_open = false;
+                prev_cjk_breakable = false;
+            } else if is_cjk_no_line_start(ch) {
+                // Keep closing punctuation attached to the preceding word/character.
                 push_char(&mut cur, ch, run);
+                prev_cjk_open = false;
+                prev_cjk_breakable = true;
+            } else if is_cjk_no_line_end(ch) {
+                // Opening punctuation starts a new break unit and stays attached to the next char.
+                if !cur.is_empty() && !prev_cjk_open {
+                    words.push(WrapWord {
+                        pieces: std::mem::take(&mut cur),
+                        lead: std::mem::take(&mut lead),
+                    });
+                }
+                push_char(&mut cur, ch, run);
+                prev_cjk_open = true;
+                prev_cjk_breakable = false;
+            } else if is_cjk_char(ch) {
+                if !cur.is_empty() && !prev_cjk_open {
+                    words.push(WrapWord {
+                        pieces: std::mem::take(&mut cur),
+                        lead: std::mem::take(&mut lead),
+                    });
+                }
+                push_char(&mut cur, ch, run);
+                prev_cjk_open = false;
+                prev_cjk_breakable = true;
+            } else {
+                if prev_cjk_breakable && !cur.is_empty() {
+                    words.push(WrapWord {
+                        pieces: std::mem::take(&mut cur),
+                        lead: std::mem::take(&mut lead),
+                    });
+                }
+                push_char(&mut cur, ch, run);
+                prev_cjk_open = false;
+                prev_cjk_breakable = false;
             }
         }
     }
@@ -490,5 +575,45 @@ mod wrap_tests {
         assert_eq!(line_text(&lines[1]), "three four");
         // Line 2 opens in its own colour, not line 1's last.
         assert_eq!(lines[1][0].color, WHITE);
+    }
+
+    #[test]
+    fn cjk_wraps_between_ideographs_without_spaces() {
+        let line = vec![ColorRun {
+            text: "欢迎来到灵魂之核服务器测试".into(),
+            color: WHITE,
+            link: None,
+        }];
+        let ws = tokenize_words(&line);
+        assert_eq!(ws.len(), 13, "each CJK ideograph is its own break unit");
+        let lines = greedy_pack(ws, 5.0, char_measure);
+        assert_eq!(line_text(&lines[0]), "欢迎来到灵");
+        assert_eq!(line_text(&lines[1]), "魂之核服务");
+        assert_eq!(line_text(&lines[2]), "器测试");
+    }
+
+    #[test]
+    fn cjk_keeps_closing_and_opening_punctuation_attached() {
+        let line = vec![ColorRun {
+            text: "请前往（暗月小岛），测试新外观！".into(),
+            color: WHITE,
+            link: None,
+        }];
+        let ws = tokenize_words(&line);
+        assert!(ws.iter().any(|w| w.text() == "（暗"));
+        assert!(ws.iter().any(|w| w.text() == "岛），"));
+        assert!(ws.iter().any(|w| w.text() == "观！"));
+    }
+
+    #[test]
+    fn cjk_and_latin_mixed_keeps_latin_words_intact() {
+        let line = vec![ColorRun {
+            text: "前往Darkmoon测试Map920。".into(),
+            color: WHITE,
+            link: None,
+        }];
+        let ws = tokenize_words(&line);
+        let texts: Vec<String> = ws.iter().map(WrapWord::text).collect();
+        assert_eq!(texts, vec!["前", "往", "Darkmoon", "测", "试", "Map920。"]);
     }
 }

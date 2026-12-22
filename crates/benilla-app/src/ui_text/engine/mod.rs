@@ -30,7 +30,7 @@ use cosmic_text::{
 
 use benilla_assets::{LockRecover, WorldAssets};
 
-use faces::{hhea_ascent_ratio, register_font, CLIENT_FONTS};
+use faces::{hhea_ascent_ratio, register_font, CJK_FALLBACK_FONTS, CLIENT_FONTS};
 pub(crate) use gpu::{ensure_atlas, GlyphSheetPublish, UiTextPlugin};
 
 use super::outline::outlined_cell;
@@ -74,6 +74,8 @@ pub(super) struct GlyphInfo {
 /// One glyph a character shaped to: what the pen needs, with no bitmap.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct GlyphRef {
+    /// The actual font face that shaped this glyph (may differ from the requested face on CJK fallback).
+    pub(super) font_id: fontdb::ID,
     pub(super) glyph_id: u16,
     /// Swash's raster key at zero subpixel offset, so another outline radius needs no re-shaping.
     key: CacheKey,
@@ -186,9 +188,67 @@ impl TextEngine {
             }
         }
         let default_face = *path_to_face.get(&CLIENT_FONTS[0].to_ascii_lowercase())?;
+        // Register any CJK fonts shipped in zhCN/zhTW installs so Chinese UI text renders through
+        // cosmic-text fallback even when an addon asks for a Latin face.
+        let mut cjk_loaded = 0usize;
+        for &path in CJK_FALLBACK_FONTS {
+            let bytes = {
+                let chain = world_assets.chain.lock_recover();
+                chain.read(path).ok()
+            };
+            let Some(bytes) = bytes else {
+                continue;
+            };
+            let ascent_ratio = hhea_ascent_ratio(&bytes).unwrap_or(0.794);
+            if let Ok(r) = register_font(&mut font_system, bytes) {
+                path_to_face.insert(path.to_ascii_lowercase(), faces.len());
+                faces.push(Face {
+                    id: r.id,
+                    path: path.to_string(),
+                    family: r.family,
+                    weight: r.weight,
+                    style: r.style,
+                    stretch: r.stretch,
+                    ascent_ratio,
+                });
+                cjk_loaded += 1;
+                info!("ui_text: loaded CJK fallback font {path}");
+            }
+        }
+        #[cfg(target_os = "windows")]
+        if cjk_loaded == 0
+            && benilla_formats::locale::client_locale()
+                .folder
+                .starts_with("zh")
+        {
+            for sys_path in [
+                r"C:\Windows\Fonts\msyh.ttc",
+                r"C:\Windows\Fonts\simhei.ttf",
+                r"C:\Windows\Fonts\simsun.ttc",
+            ] {
+                let Ok(bytes) = std::fs::read(sys_path) else {
+                    continue;
+                };
+                let ascent_ratio = hhea_ascent_ratio(&bytes).unwrap_or(0.794);
+                if let Ok(r) = register_font(&mut font_system, bytes) {
+                    faces.push(Face {
+                        id: r.id,
+                        path: sys_path.to_string(),
+                        family: r.family,
+                        weight: r.weight,
+                        style: r.style,
+                        stretch: r.stretch,
+                        ascent_ratio,
+                    });
+                    cjk_loaded += 1;
+                    info!("ui_text: loaded Windows CJK fallback font {sys_path}");
+                    break;
+                }
+            }
+        }
         info!(
-            "ui_text: font engine ready — {} face(s), glyphs rasterized on demand at {dpi}× \
-             device pixels",
+            "ui_text: font engine ready — {} face(s) ({cjk_loaded} CJK fallback), glyphs \
+             rasterized on demand at {dpi}× device pixels",
             faces.len()
         );
         Some(Self {
@@ -359,11 +419,8 @@ impl TextEngine {
             let Some(radius) = radius else { return };
             // The pen metrics are cached; the cells for this radius may not be.
             let glyphs = known.glyphs.clone();
-            let Some(id) = self.faces.get(face).map(|f| f.id) else {
-                return;
-            };
             for g in &glyphs {
-                self.ensure_cell(id, ppem, radius, g);
+                self.ensure_cell(g.font_id, ppem, radius, g);
             }
             return;
         }
@@ -411,6 +468,7 @@ impl TextEngine {
                     let physical = g.physical((0.0, 0.0), 1.0);
                     shaped_by.get_or_insert(g.font_id);
                     glyphs.push(GlyphRef {
+                        font_id: g.font_id,
                         glyph_id: g.glyph_id,
                         key: physical.cache_key,
                         advance: g.w,
@@ -457,7 +515,7 @@ impl TextEngine {
         if let Some(radius) = radius {
             for g in &glyphs {
                 let g = *g;
-                self.ensure_cell(face_id, ppem, radius, &g);
+                self.ensure_cell(g.font_id, ppem, radius, &g);
             }
         }
         self.chars
