@@ -1,0 +1,1671 @@
+{
+  "addons": {
+    "Journal": {
+      "exists": true,
+      "file_count": 24,
+      "total_lines": 80446,
+      "events": [
+        "ADDON_LOADED",
+        "BAG_UPDATE",
+        "CHAT_MSG_ADDON",
+        "COMBAT_LOG_EVENT_UNFILTERED",
+        "COMPANION_LEARNED",
+        "COMPANION_UPDATE",
+        "PLAYERBANKSLOTS_CHANGED",
+        "PLAYER_ENTERING_WORLD",
+        "PLAYER_LEVEL_UP",
+        "PLAYER_LOGIN",
+        "PLAYER_MONEY",
+        "PLAYER_REGEN_DISABLED",
+        "PLAYER_REGEN_ENABLED",
+        "QUEST_LOG_UPDATE",
+        "UPDATE_INSTANCE_INFO"
+      ],
+      "frame_types": [
+        "Button",
+        "CheckButton",
+        "EditBox",
+        "Frame",
+        "GameTooltip",
+        "PlayerModel",
+        "ScrollFrame"
+      ],
+      "methods": [
+        "AddDoubleLine",
+        "AddLine",
+        "AddMessage",
+        "ClearAllPoints",
+        "ClearFocus",
+        "ClearLines",
+        "ClearModel",
+        "CreateFontString",
+        "CreateTexture",
+        "Disable",
+        "Enable",
+        "EnableMouse",
+        "EnableMouseWheel",
+        "Get",
+        "GetCenter",
+        "GetChecked",
+        "GetEffectiveScale",
+        "GetFont",
+        "GetFontString",
+        "GetFrameLevel",
+        "GetHeight",
+        "GetItem",
+        "GetModel",
+        "GetObjectType",
+        "GetParent",
+        "GetPoint",
+        "GetRegions",
+        "GetScript",
+        "GetStringHeight",
+        "GetStringWidth",
+        "GetText",
+        "GetTextColor",
+        "GetTexture",
+        "GetUnit",
+        "GetVerticalScroll",
+        "GetWidth",
+        "HasFocus",
+        "Hide",
+        "HookScript",
+        "IsOwned",
+        "IsShown",
+        "IsVisible",
+        "NumLines",
+        "Refresh",
+        "RegisterEvent",
+        "RegisterForClicks",
+        "RegisterForDrag",
+        "Render",
+        "Reset",
+        "Reveal",
+        "SafeSetAtlas",
+        "ScrollToTop",
+        "SetAllPoints",
+        "SetAlpha",
+        "SetAttribute",
+        "SetAutoFocus",
+        "SetBackdrop",
+        "SetBackdropBorderColor",
+        "SetBackdropColor",
+        "SetBlendMode",
+        "SetChecked",
+        "SetClampedToScreen",
+        "SetContentHeight",
+        "SetCreature",
+        "SetDesaturated",
+        "SetFocus",
+        "SetFont",
+        "SetFontObject",
+        "SetFrameLevel",
+        "SetFrameStrata",
+        "SetGradientAlpha",
+        "SetHeight",
+        "SetHighlightTexture",
+        "SetHorizTile",
+        "SetHyperlink",
+        "SetID",
+        "SetItem",
+        "SetJustifyH",
+        "SetJustifyV",
+        "SetLight",
+        "SetMovable",
+        "SetNumeric",
+        "SetOwner",
+        "SetParent",
+        "SetPoint",
+        "SetPushedTexture",
+        "SetScript",
+        "SetScrollChild",
+        "SetSelected",
+        "SetShadowColor",
+        "SetShadowOffset",
+        "SetSize",
+        "SetSpacing",
+        "SetTexCoord",
+        "SetText",
+        "SetTextColor",
+        "SetTextInsets",
+        "SetTexture",
+        "SetToplevel",
+        "SetValue",
+        "SetVertTile",
+        "SetVertexColor",
+        "SetVerticalScroll",
+        "SetWidth",
+        "SetWordWrap",
+        "Show",
+        "StartMoving",
+        "StopMovingOrSizing",
+        "UnregisterEvent",
+        "UpdateScrollChildRect",
+        "byte",
+        "find",
+        "gmatch",
+        "gsub",
+        "lower",
+        "match",
+        "reverse",
+        "sub",
+        "upper"
+      ],
+      "globals_called": [
+        "AchievementFrame_LoadUI",
+        "AchievementFrame_SelectAchievement",
+        "CallCompanion",
+        "ChatEdit_InsertLink",
+        "ChatFrame_OpenChat",
+        "CloseDropDownMenus",
+        "CreateFrame",
+        "DisableAddOn",
+        "DismissCompanion",
+        "Dismount",
+        "DressUpItemLink",
+        "EasyMenu",
+        "FauxScrollFrame_GetOffset",
+        "FauxScrollFrame_OnVerticalScroll",
+        "FauxScrollFrame_SetOffset",
+        "FauxScrollFrame_Update",
+        "GameTooltip_ShowCompareItem",
+        "GetAchievementCriteriaInfo",
+        "GetAchievementInfo",
+        "GetAchievementNumCriteria",
+        "GetBindingAction",
+        "GetBindingKey",
+        "GetCompanionInfo",
+        "GetContainerItemID",
+        "GetContainerNumSlots",
+        "GetCurrentBindingSet",
+        "GetCursorPosition",
+        "GetInventoryItemID",
+        "GetItemIcon",
+        "GetItemInfo",
+        "GetLocale",
+        "GetMoney",
+        "GetNumCompanions",
+        "GetQuestDifficultyColor",
+        "GetRealmName",
+        "GetSpellInfo",
+        "GetSpellLink",
+        "GetTime",
+        "InCombatLockdown",
+        "IsAddOnLoaded",
+        "IsEquippableItem",
+        "IsEquippedItem",
+        "IsInInstance",
+        "IsModifiedClick",
+        "IsMounted",
+        "IsMouseButtonDown",
+        "IsShiftKeyDown",
+        "PanelTemplates_DeselectTab",
+        "PanelTemplates_SelectTab",
+        "PanelTemplates_TabResize",
+        "PickupCompanion",
+        "PickupItem",
+        "PickupMacro",
+        "PlaySound",
+        "RequestRaidInfo",
+        "SaveBindings",
+        "SendAddonMessage",
+        "SetBinding",
+        "SetPortraitToTexture",
+        "ShowUIPanel",
+        "ToggleCollectionsJournal",
+        "Unescape",
+        "UnitClass",
+        "UnitFactionGroup",
+        "UnitGUID",
+        "UnitName",
+        "UnitRace",
+        "UnitSex"
+      ],
+      "addon_msg_files": 2
+    },
+    "Transmog": {
+      "exists": true,
+      "file_count": 34,
+      "total_lines": 21585,
+      "events": [
+        "CHAT_MSG_ADDON",
+        "GOSSIP_CLOSED",
+        "GOSSIP_SHOW",
+        "PLAYER_ENTERING_WORLD",
+        "PLAYER_EQUIPMENT_CHANGED",
+        "UNIT_INVENTORY_CHANGED"
+      ],
+      "frame_types": [
+        "Button",
+        "CheckButton",
+        "DressUpModel",
+        "EditBox",
+        "Frame",
+        "GameTooltip",
+        "Model",
+        "PlayerModel",
+        "ScrollFrame",
+        "StatusBar"
+      ],
+      "methods": [
+        "AddLine",
+        "AddMessage",
+        "ApplyBackpackResult",
+        "ApplyCameraNudge",
+        "ApplyFormResult",
+        "ApplyIllusionResult",
+        "ApplySetToSlots",
+        "ApplyTransmogResult",
+        "BackpackUnlockHint",
+        "CacheEquippedGear",
+        "CacheOutfitsItems",
+        "CameraCommand",
+        "CanSlotHaveIllusion",
+        "ChosenFormPreview",
+        "CleanOutfitName",
+        "ClearAllPoints",
+        "ClearFocus",
+        "ClearModel",
+        "ClearSetDetail",
+        "CountForms",
+        "CountLookTypes",
+        "CreateFontString",
+        "CreateTexture",
+        "DecodeOutfit",
+        "DeleteOutfitOnServer",
+        "Disable",
+        "Enable",
+        "EnableMouse",
+        "EnableMouseWheel",
+        "EnableOutfitSaveButton",
+        "EnchantShownForSlot",
+        "EncodeOutfit",
+        "EquippedItemsChanged",
+        "ForgetPreview",
+        "FormPicker",
+        "FormUnlockHint",
+        "FrameWeaponModel",
+        "GetAlpha",
+        "GetChecked",
+        "GetDisabledTexture",
+        "GetFacing",
+        "GetFrameLevel",
+        "GetFrameStrata",
+        "GetHeight",
+        "GetHighlightTexture",
+        "GetItem",
+        "GetModel",
+        "GetName",
+        "GetNormalTexture",
+        "GetObjectType",
+        "GetOwner",
+        "GetParent",
+        "GetPoint",
+        "GetPosition",
+        "GetPushedTexture",
+        "GetRegions",
+        "GetScale",
+        "GetScript",
+        "GetSetCollectedCount",
+        "GetShownLooks",
+        "GetSlotGlowFrame",
+        "GetText",
+        "GetTexture",
+        "GetValue",
+        "GetWidth",
+        "HandleExtendedMessage",
+        "HasFocus",
+        "Hide",
+        "HideAnchor",
+        "HidePlayerItemsAnimation",
+        "HideSlotGlow",
+        "HideTilePreviews",
+        "HookScript",
+        "IDFromLink",
+        "InitSetsView",
+        "IsIllusionSlot",
+        "IsItemCollected",
+        "IsOutfitAppearanceCompatible",
+        "IsOwned",
+        "IsServerMessage",
+        "IsSetPieceCompatibleWithEquipped",
+        "IsShown",
+        "IsVisible",
+        "IsWeaponSlot",
+        "ItemClassStrToNum",
+        "ItemSubclassStrToNum",
+        "LeaveBackpacksView",
+        "LeaveFormsView",
+        "LeaveIllusionsView",
+        "LinkLook",
+        "LoadOnce",
+        "LockPlayerItems",
+        "LookTypeText",
+        "NumLines",
+        "OnBackpack",
+        "OnBackpackStatus",
+        "OnBackpackUnlocked",
+        "OnBackpacksLoaded",
+        "OnBackpacksStart",
+        "OnForm",
+        "OnFormSpell",
+        "OnFormStatus",
+        "OnFormsLoaded",
+        "OnFormsStart",
+        "OnFormsUnlocked",
+        "OnIllusionStatus",
+        "OnIllusionsLoaded",
+        "OnMissingLooks",
+        "OnOutfit",
+        "OnOutfitRejected",
+        "OnOutfitsEnd",
+        "OnOutfitsStart",
+        "OnSources",
+        "PreviewFormLook",
+        "PreviewMissing",
+        "PreviewSetOnModel",
+        "PushOutfit",
+        "RealEnchantForSlot",
+        "RefreshItemsView",
+        "RefreshPendingGlows",
+        "RefreshPreviewModel",
+        "RefreshStagedSlotIcons",
+        "RegisterEvent",
+        "RegisterForDrag",
+        "RenderBackpacks",
+        "RenderForms",
+        "RenderIllusions",
+        "RenderSetList",
+        "RequestMissing",
+        "Reset",
+        "ResetItemFilters",
+        "SafeSetAtlas",
+        "SaveSetAsOutfit",
+        "SelectSet",
+        "SetAllPoints",
+        "SetAlpha",
+        "SetBackdrop",
+        "SetBackdropBorderColor",
+        "SetBackdropColor",
+        "SetBackpacksTabActive",
+        "SetBlendMode",
+        "SetChecked",
+        "SetCreature",
+        "SetDesaturated",
+        "SetDrawLayer",
+        "SetFacing",
+        "SetFontObject",
+        "SetFormsTabActive",
+        "SetFrameLevel",
+        "SetFrameStrata",
+        "SetHeight",
+        "SetHighlightFontObject",
+        "SetHighlightTexture",
+        "SetHorizTile",
+        "SetHyperlink",
+        "SetID",
+        "SetIllusionsTabActive",
+        "SetJustifyH",
+        "SetLight",
+        "SetLookTooltip",
+        "SetMissingShade",
+        "SetModel",
+        "SetModelScale",
+        "SetNormalFontObject",
+        "SetNormalTexture",
+        "SetOwner",
+        "SetParent",
+        "SetPoint",
+        "SetPosition",
+        "SetPushedTexture",
+        "SetRotation",
+        "SetScale",
+        "SetScript",
+        "SetSlotTypeFilter",
+        "SetStatusBarColor",
+        "SetTabLook",
+        "SetTexCoord",
+        "SetText",
+        "SetTextColor",
+        "SetTexture",
+        "SetTileLook",
+        "SetUnit",
+        "SetValue",
+        "SetVertTile",
+        "SetVertexColor",
+        "SetWidth",
+        "Show",
+        "ShowAnchor",
+        "ShowBackpacksView",
+        "ShowFormsView",
+        "ShowIllusionsView",
+        "ShowLookTooltip",
+        "ShowPreview",
+        "ShowSetsView",
+        "ShowSlotGlow",
+        "ShownLooksChanged",
+        "SlotTypeFilter",
+        "SlotTypes",
+        "Start",
+        "StartNewTransmogAlertAnimation",
+        "StyleToast",
+        "TileCameraCommand",
+        "TilePreview",
+        "TryBackpack",
+        "TryForm",
+        "TryIllusion",
+        "TryOn",
+        "Undress",
+        "UpdateFilterButtons",
+        "UpdateSetList",
+        "UpdateSlotGlow",
+        "WeaponLinkForSlot",
+        "WeaponLookForSlot",
+        "aSend",
+        "addTransmogAnim",
+        "addWonItem",
+        "cacheItem",
+        "calculateCost",
+        "ceil",
+        "find",
+        "frameFromInvType",
+        "gsub",
+        "hideItemBorders",
+        "hideItems",
+        "hidePagination",
+        "hidePlayerItemsBorders",
+        "lower",
+        "match",
+        "prepareAvailableTransmogs",
+        "renderAvailableTransmogs",
+        "setProgressBar",
+        "showPagination",
+        "tableSize",
+        "transmogStatus",
+        "updateCost"
+      ],
+      "globals_called": [
+        "AddButtonOnEnterTextTooltip",
+        "AddButtonOnEnterTooltipFashion",
+        "Apply_OnClick",
+        "AutoCastShine_AutoCastStart",
+        "AutoCastShine_AutoCastStop",
+        "ChatEdit_InsertLink",
+        "CloseGossip",
+        "ConfigureCurrencyTextLayout",
+        "CreateFrame",
+        "DressUpTexturePath",
+        "EasyMenu",
+        "FauxScrollFrame_GetOffset",
+        "FauxScrollFrame_OnVerticalScroll",
+        "FauxScrollFrame_SetOffset",
+        "FauxScrollFrame_Update",
+        "GetContainerItemInfo",
+        "GetContainerItemLink",
+        "GetCursorPosition",
+        "GetInventoryItemLink",
+        "GetInventoryItemQuality",
+        "GetInventoryItemTexture",
+        "GetItemInfo",
+        "GetItemQualityColor",
+        "GetShapeshiftForm",
+        "GetShapeshiftFormInfo",
+        "GetSpellInfo",
+        "GetTime",
+        "GetVisibleQuality",
+        "GetVisibleTexture",
+        "HideUIPanel",
+        "IsModifiedClick",
+        "IsSetForClass",
+        "IsShiftKeyDown",
+        "LoadAddOn",
+        "OutfitsDropDown_Initialize",
+        "PlaySound",
+        "PlaySoundFile",
+        "RegisterAddonMessagePrefix",
+        "SendAddonMessage",
+        "SetCategoryDropDown_Initialize",
+        "SetClassDropDown_Initialize",
+        "SetDesaturation",
+        "StaticPopup_Show",
+        "TWFHookSetBagItem",
+        "TWFHookSetInventoryItem",
+        "TransmogFilters_OnMissingClick",
+        "TransmogFilters_OnSearchChanged",
+        "TransmogFilters_OnSortClick",
+        "TransmogFilters_OnTypeClick",
+        "TransmogFrame_Explode",
+        "TransmogFrame_Find",
+        "TransmogFrame_OnShow",
+        "TransmogFrame_ToNumber",
+        "TransmogModel_OnLoad",
+        "Transmog_ChangePage",
+        "Transmog_LoadOutfit",
+        "Transmog_NewOutfitPopup",
+        "Transmog_OnHide",
+        "Transmog_OnLoad",
+        "Transmog_RemoveAll",
+        "Transmog_SaveOutfit",
+        "Transmog_Toggle",
+        "Transmog_Try",
+        "Transmog_close_placement",
+        "Transmog_deleteOutfit",
+        "Transmog_revert",
+        "Transmog_switchTab",
+        "Transmog_testNewTransmogAlert",
+        "UIDropDownMenu_AddButton",
+        "UIDropDownMenu_CreateInfo",
+        "UIDropDownMenu_Initialize",
+        "UIDropDownMenu_SetText",
+        "UIDropDownMenu_SetWidth",
+        "UnitClass",
+        "UnitCreatureFamily",
+        "UnitIsUnit",
+        "UnitName",
+        "UnitRace"
+      ],
+      "addon_msg_files": 6
+    },
+    "WarbandCamp": {
+      "exists": true,
+      "file_count": 18,
+      "total_lines": 5006,
+      "events": [
+        "ADDON_LOADED",
+        "CHAT_MSG_ADDON",
+        "CHAT_MSG_SYSTEM",
+        "PLAYER_LOGIN",
+        "PLAYER_TARGET_CHANGED"
+      ],
+      "frame_types": [
+        "Button",
+        "EditBox",
+        "Favourite_List",
+        "Frame",
+        "GOMove_UI",
+        "PlayerModel",
+        "ScrollFrame",
+        "Selection_List",
+        "Slider"
+      ],
+      "methods": [
+        "Add",
+        "AddLine",
+        "AddMessage",
+        "ButtonOnClick",
+        "ClearAllPoints",
+        "ClearFocus",
+        "ClearModel",
+        "CreateButton",
+        "CreateFontString",
+        "CreateFrame",
+        "CreateInput",
+        "CreateTexture",
+        "Del",
+        "EnableMouse",
+        "EnableMouseWheel",
+        "GetEffectiveScale",
+        "GetFontString",
+        "GetFrameLevel",
+        "GetHeight",
+        "GetID",
+        "GetModel",
+        "GetName",
+        "GetNumber",
+        "GetPoint",
+        "GetSpell",
+        "GetText",
+        "GetValue",
+        "GetVerticalScroll",
+        "GetWidth",
+        "HasFocus",
+        "Hide",
+        "HookScript",
+        "IsShown",
+        "IsVisible",
+        "MiscOnClick",
+        "Move",
+        "NumLines",
+        "OnClick",
+        "Position",
+        "Raise",
+        "RegisterEvent",
+        "RegisterForClicks",
+        "RegisterForDrag",
+        "RegisterPlacementFrame",
+        "SetAllPoints",
+        "SetAlpha",
+        "SetAutoFocus",
+        "SetBackdrop",
+        "SetBackdropBorderColor",
+        "SetBackdropColor",
+        "SetBlendMode",
+        "SetClampedToScreen",
+        "SetFacing",
+        "SetFont",
+        "SetFontObject",
+        "SetFontString",
+        "SetFrameLevel",
+        "SetFrameStrata",
+        "SetHeight",
+        "SetHighlightTexture",
+        "SetHitRectInsets",
+        "SetID",
+        "SetJustifyH",
+        "SetJustifyV",
+        "SetLight",
+        "SetMaxLetters",
+        "SetMinMaxValues",
+        "SetMinResize",
+        "SetModel",
+        "SetModelScale",
+        "SetMovable",
+        "SetNormalFontObject",
+        "SetNormalTexture",
+        "SetNumber",
+        "SetNumeric",
+        "SetOwner",
+        "SetParent",
+        "SetPoint",
+        "SetPosition",
+        "SetPushedTexture",
+        "SetResizable",
+        "SetScript",
+        "SetScrollChild",
+        "SetShadowOffset",
+        "SetSize",
+        "SetTexCoord",
+        "SetText",
+        "SetTextColor",
+        "SetTextInsets",
+        "SetTexture",
+        "SetToplevel",
+        "SetValue",
+        "SetValueStep",
+        "SetVertexColor",
+        "SetVerticalScroll",
+        "SetWidth",
+        "Show",
+        "StartMoving",
+        "StartSizing",
+        "StopMovingOrSizing",
+        "Update",
+        "UpdateScript",
+        "find",
+        "format",
+        "gmatch",
+        "gsub",
+        "len",
+        "lower",
+        "match",
+        "sub"
+      ],
+      "globals_called": [
+        "ApplyCamera",
+        "BuildBrowserUI",
+        "CastSpellByID",
+        "ChatFrame_AddChannel",
+        "ChatFrame_AddMessageEventFilter",
+        "CreateFrame",
+        "DoSearch",
+        "FauxScrollFrame_GetOffset",
+        "FauxScrollFrame_Update",
+        "GOMove_Browser_SelectEntry",
+        "GOMove_Browser_UpdateRows",
+        "GOMove_ToggleBrowser",
+        "GetAddOnMetadata",
+        "GetCursorPosition",
+        "GetResultRow",
+        "GetSpellBookItemInfo",
+        "GetSpellBookItemName",
+        "GetSpellInfo",
+        "GetSpellLink",
+        "GetSpellName",
+        "GetSpellTexture",
+        "GetTime",
+        "HookSpellTooltip",
+        "IsGMClient",
+        "IsShiftKeyDown",
+        "JoinPermanentChannel",
+        "MakeBackdrop",
+        "PlacementSpellChatFilter",
+        "PlacementSpellKnown",
+        "QueuePlacementSync",
+        "ResetCamera",
+        "SendChatMessage",
+        "TID",
+        "UnitIsDeadOrGhost",
+        "UnitIsGM",
+        "UnitName",
+        "UpdateBFWidth"
+      ],
+      "addon_msg_files": 2
+    },
+    "AIO_Client": {
+      "exists": true,
+      "file_count": 6,
+      "total_lines": 2154,
+      "events": [
+        "ADDON_LOADED",
+        "CHAT_MSG_ADDON",
+        "MODIFIER_STATE_CHANGED",
+        "PLAYER_LOGOUT"
+      ],
+      "frame_types": [
+        "BUTTON",
+        "FRAME",
+        "Frame"
+      ],
+      "methods": [
+        "Add",
+        "AddMessage",
+        "Append",
+        "Assemble",
+        "Clear",
+        "ClearAllPoints",
+        "Embed",
+        "EnableMouse",
+        "GetBottom",
+        "GetGUIDLow",
+        "GetHeight",
+        "GetLeft",
+        "GetLibrary",
+        "GetName",
+        "GetParent",
+        "GetRight",
+        "GetScale",
+        "GetTop",
+        "GetWidth",
+        "HasMsg",
+        "Hide",
+        "IterateLibraries",
+        "NewLibrary",
+        "OnEvent",
+        "RegisterEvent",
+        "RegisterForDrag",
+        "Send",
+        "SendAddonMessage",
+        "SendBroadcastMessage",
+        "SetAllPoints",
+        "SetFrameLevel",
+        "SetFrameStrata",
+        "SetMovable",
+        "SetPoint",
+        "SetScript",
+        "SetToplevel",
+        "Show",
+        "StartMoving",
+        "StopMovingOrSizing",
+        "ToString",
+        "close",
+        "empty",
+        "find",
+        "format",
+        "getrange",
+        "gettable",
+        "gsub",
+        "lower",
+        "match",
+        "popleft",
+        "pushleft",
+        "pushright",
+        "read",
+        "string",
+        "sub"
+      ],
+      "globals_called": [
+        "AIO_16tostring",
+        "AIO_GetTime",
+        "AIO_GetTimeDiff",
+        "AIO_HandleBlock",
+        "AIO_HandleIncomingMsg",
+        "AIO_ParseBlocks",
+        "AIO_RESET",
+        "AIO_ReadFile",
+        "AIO_Send",
+        "AIO_SendAddonMessage",
+        "AIO_Timeout",
+        "AIO_debug",
+        "AIO_extractN",
+        "AIO_pcall",
+        "AIO_stringto16",
+        "CreateFrame",
+        "CreateLuaEvent",
+        "Erase",
+        "GetBuildInfo",
+        "GetPlayersInWorld",
+        "GetScreenHeight",
+        "GetScreenWidth",
+        "GetStateMapId",
+        "GetTime",
+        "IsAltKeyDown",
+        "LibStub",
+        "LuaSrcDiet",
+        "NewQueue",
+        "ONADDONMSG",
+        "ONUPDATE",
+        "OnCommand",
+        "PrintInfo",
+        "ProcessRemoveQue",
+        "RegisterAddonMessagePrefix",
+        "RegisterPlayerEvent",
+        "RegisterServerEvent",
+        "ReloadUI",
+        "RemoveData",
+        "RemoveInitTimer",
+        "RunAddon",
+        "SendAddonMessage",
+        "UnitName"
+      ],
+      "addon_msg_files": 1
+    },
+    "GuildLevels": {
+      "exists": true,
+      "file_count": 2,
+      "total_lines": 293,
+      "events": [
+        "ADDON_LOADED",
+        "CHAT_MSG_ADDON",
+        "CHAT_MSG_WHISPER",
+        "PLAYER_GUILD_UPDATE",
+        "PLAYER_LOGIN"
+      ],
+      "frame_types": [
+        "Button",
+        "Frame",
+        "ScrollFrame",
+        "StatusBar"
+      ],
+      "methods": [
+        "ClearAllPoints",
+        "CreateFontString",
+        "CreateTexture",
+        "EnableMouse",
+        "GetStatusBarTexture",
+        "Hide",
+        "IsShown",
+        "RegisterEvent",
+        "RegisterForDrag",
+        "SetAllPoints",
+        "SetBackdrop",
+        "SetBackdropColor",
+        "SetHeight",
+        "SetHorizTile",
+        "SetJustifyH",
+        "SetMinMaxValues",
+        "SetMovable",
+        "SetPoint",
+        "SetScript",
+        "SetScrollChild",
+        "SetStatusBarColor",
+        "SetStatusBarTexture",
+        "SetText",
+        "SetTexture",
+        "SetValue",
+        "SetWidth",
+        "Show",
+        "StartMoving",
+        "StopMovingOrSizing"
+      ],
+      "globals_called": [
+        "BuildFrame",
+        "CreateFrame",
+        "FormatNum",
+        "GetGuildInfo",
+        "OnAddonPayload",
+        "ParseStateLine",
+        "RegisterAddonMessagePrefix",
+        "RegisterPrefixes",
+        "RequestServerSync",
+        "SendAddonMessage"
+      ],
+      "addon_msg_files": 1
+    }
+  },
+  "summary": {
+    "unique_events": 25,
+    "missing_events_count": 0,
+    "unique_frame_types": 16,
+    "unique_methods": 339,
+    "missing_methods_count": 170,
+    "unique_globals_capital": 200,
+    "missing_wow_api_suspects_count": 47
+  },
+  "frame_types": {
+    "BUTTON": [
+      "AIO_Client"
+    ],
+    "Button": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp",
+      "GuildLevels"
+    ],
+    "CheckButton": [
+      "Journal",
+      "Transmog"
+    ],
+    "DressUpModel": [
+      "Transmog"
+    ],
+    "EditBox": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp"
+    ],
+    "FRAME": [
+      "AIO_Client"
+    ],
+    "Favourite_List": [
+      "WarbandCamp"
+    ],
+    "Frame": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp",
+      "AIO_Client",
+      "GuildLevels"
+    ],
+    "GOMove_UI": [
+      "WarbandCamp"
+    ],
+    "GameTooltip": [
+      "Journal",
+      "Transmog"
+    ],
+    "Model": [
+      "Transmog"
+    ],
+    "PlayerModel": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp"
+    ],
+    "ScrollFrame": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp",
+      "GuildLevels"
+    ],
+    "Selection_List": [
+      "WarbandCamp"
+    ],
+    "Slider": [
+      "WarbandCamp"
+    ],
+    "StatusBar": [
+      "Transmog",
+      "GuildLevels"
+    ]
+  },
+  "missing_events": {},
+  "missing_methods": {
+    "Append": [
+      "AIO_Client"
+    ],
+    "ApplyBackpackResult": [
+      "Transmog"
+    ],
+    "ApplyCameraNudge": [
+      "Transmog"
+    ],
+    "ApplyFormResult": [
+      "Transmog"
+    ],
+    "ApplyIllusionResult": [
+      "Transmog"
+    ],
+    "ApplySetToSlots": [
+      "Transmog"
+    ],
+    "ApplyTransmogResult": [
+      "Transmog"
+    ],
+    "Assemble": [
+      "AIO_Client"
+    ],
+    "BackpackUnlockHint": [
+      "Transmog"
+    ],
+    "ButtonOnClick": [
+      "WarbandCamp"
+    ],
+    "CacheEquippedGear": [
+      "Transmog"
+    ],
+    "CacheOutfitsItems": [
+      "Transmog"
+    ],
+    "CameraCommand": [
+      "Transmog"
+    ],
+    "CanSlotHaveIllusion": [
+      "Transmog"
+    ],
+    "ChosenFormPreview": [
+      "Transmog"
+    ],
+    "CleanOutfitName": [
+      "Transmog"
+    ],
+    "ClearSetDetail": [
+      "Transmog"
+    ],
+    "CountForms": [
+      "Transmog"
+    ],
+    "CountLookTypes": [
+      "Transmog"
+    ],
+    "CreateButton": [
+      "WarbandCamp"
+    ],
+    "CreateInput": [
+      "WarbandCamp"
+    ],
+    "DecodeOutfit": [
+      "Transmog"
+    ],
+    "Del": [
+      "WarbandCamp"
+    ],
+    "DeleteOutfitOnServer": [
+      "Transmog"
+    ],
+    "Embed": [
+      "AIO_Client"
+    ],
+    "EnableOutfitSaveButton": [
+      "Transmog"
+    ],
+    "EnchantShownForSlot": [
+      "Transmog"
+    ],
+    "EncodeOutfit": [
+      "Transmog"
+    ],
+    "EquippedItemsChanged": [
+      "Transmog"
+    ],
+    "ForgetPreview": [
+      "Transmog"
+    ],
+    "FormPicker": [
+      "Transmog"
+    ],
+    "FormUnlockHint": [
+      "Transmog"
+    ],
+    "FrameWeaponModel": [
+      "Transmog"
+    ],
+    "GetGUIDLow": [
+      "AIO_Client"
+    ],
+    "GetLibrary": [
+      "AIO_Client"
+    ],
+    "GetSetCollectedCount": [
+      "Transmog"
+    ],
+    "GetShownLooks": [
+      "Transmog"
+    ],
+    "GetSlotGlowFrame": [
+      "Transmog"
+    ],
+    "HandleExtendedMessage": [
+      "Transmog"
+    ],
+    "HasMsg": [
+      "AIO_Client"
+    ],
+    "HideAnchor": [
+      "Transmog"
+    ],
+    "HidePlayerItemsAnimation": [
+      "Transmog"
+    ],
+    "HideSlotGlow": [
+      "Transmog"
+    ],
+    "HideTilePreviews": [
+      "Transmog"
+    ],
+    "IDFromLink": [
+      "Transmog"
+    ],
+    "InitSetsView": [
+      "Transmog"
+    ],
+    "IsIllusionSlot": [
+      "Transmog"
+    ],
+    "IsItemCollected": [
+      "Transmog"
+    ],
+    "IsOutfitAppearanceCompatible": [
+      "Transmog"
+    ],
+    "IsServerMessage": [
+      "Transmog"
+    ],
+    "IsSetPieceCompatibleWithEquipped": [
+      "Transmog"
+    ],
+    "IsWeaponSlot": [
+      "Transmog"
+    ],
+    "ItemClassStrToNum": [
+      "Transmog"
+    ],
+    "ItemSubclassStrToNum": [
+      "Transmog"
+    ],
+    "IterateLibraries": [
+      "AIO_Client"
+    ],
+    "LeaveBackpacksView": [
+      "Transmog"
+    ],
+    "LeaveFormsView": [
+      "Transmog"
+    ],
+    "LeaveIllusionsView": [
+      "Transmog"
+    ],
+    "LinkLook": [
+      "Transmog"
+    ],
+    "LoadOnce": [
+      "Transmog"
+    ],
+    "LockPlayerItems": [
+      "Transmog"
+    ],
+    "LookTypeText": [
+      "Transmog"
+    ],
+    "MiscOnClick": [
+      "WarbandCamp"
+    ],
+    "NewLibrary": [
+      "AIO_Client"
+    ],
+    "OnBackpack": [
+      "Transmog"
+    ],
+    "OnBackpackStatus": [
+      "Transmog"
+    ],
+    "OnBackpackUnlocked": [
+      "Transmog"
+    ],
+    "OnBackpacksLoaded": [
+      "Transmog"
+    ],
+    "OnBackpacksStart": [
+      "Transmog"
+    ],
+    "OnForm": [
+      "Transmog"
+    ],
+    "OnFormSpell": [
+      "Transmog"
+    ],
+    "OnFormStatus": [
+      "Transmog"
+    ],
+    "OnFormsLoaded": [
+      "Transmog"
+    ],
+    "OnFormsStart": [
+      "Transmog"
+    ],
+    "OnFormsUnlocked": [
+      "Transmog"
+    ],
+    "OnIllusionStatus": [
+      "Transmog"
+    ],
+    "OnIllusionsLoaded": [
+      "Transmog"
+    ],
+    "OnMissingLooks": [
+      "Transmog"
+    ],
+    "OnOutfit": [
+      "Transmog"
+    ],
+    "OnOutfitRejected": [
+      "Transmog"
+    ],
+    "OnOutfitsEnd": [
+      "Transmog"
+    ],
+    "OnOutfitsStart": [
+      "Transmog"
+    ],
+    "OnSources": [
+      "Transmog"
+    ],
+    "Position": [
+      "WarbandCamp"
+    ],
+    "PreviewFormLook": [
+      "Transmog"
+    ],
+    "PreviewMissing": [
+      "Transmog"
+    ],
+    "PreviewSetOnModel": [
+      "Transmog"
+    ],
+    "PushOutfit": [
+      "Transmog"
+    ],
+    "RealEnchantForSlot": [
+      "Transmog"
+    ],
+    "Refresh": [
+      "Journal"
+    ],
+    "RefreshItemsView": [
+      "Transmog"
+    ],
+    "RefreshPendingGlows": [
+      "Transmog"
+    ],
+    "RefreshPreviewModel": [
+      "Transmog"
+    ],
+    "RefreshStagedSlotIcons": [
+      "Transmog"
+    ],
+    "RegisterPlacementFrame": [
+      "WarbandCamp"
+    ],
+    "RenderBackpacks": [
+      "Transmog"
+    ],
+    "RenderForms": [
+      "Transmog"
+    ],
+    "RenderIllusions": [
+      "Transmog"
+    ],
+    "RenderSetList": [
+      "Transmog"
+    ],
+    "RequestMissing": [
+      "Transmog"
+    ],
+    "Reset": [
+      "Journal",
+      "Transmog"
+    ],
+    "ResetItemFilters": [
+      "Transmog"
+    ],
+    "Reveal": [
+      "Journal"
+    ],
+    "SafeSetAtlas": [
+      "Journal",
+      "Transmog"
+    ],
+    "SaveSetAsOutfit": [
+      "Transmog"
+    ],
+    "SelectSet": [
+      "Transmog"
+    ],
+    "Send": [
+      "AIO_Client"
+    ],
+    "SendBroadcastMessage": [
+      "AIO_Client"
+    ],
+    "SetBackpacksTabActive": [
+      "Transmog"
+    ],
+    "SetContentHeight": [
+      "Journal"
+    ],
+    "SetFormsTabActive": [
+      "Transmog"
+    ],
+    "SetIllusionsTabActive": [
+      "Transmog"
+    ],
+    "SetItem": [
+      "Journal"
+    ],
+    "SetLookTooltip": [
+      "Transmog"
+    ],
+    "SetMissingShade": [
+      "Transmog"
+    ],
+    "SetSelected": [
+      "Journal"
+    ],
+    "SetSlotTypeFilter": [
+      "Transmog"
+    ],
+    "SetTabLook": [
+      "Transmog"
+    ],
+    "SetTileLook": [
+      "Transmog"
+    ],
+    "ShowAnchor": [
+      "Transmog"
+    ],
+    "ShowBackpacksView": [
+      "Transmog"
+    ],
+    "ShowFormsView": [
+      "Transmog"
+    ],
+    "ShowIllusionsView": [
+      "Transmog"
+    ],
+    "ShowLookTooltip": [
+      "Transmog"
+    ],
+    "ShowPreview": [
+      "Transmog"
+    ],
+    "ShowSetsView": [
+      "Transmog"
+    ],
+    "ShowSlotGlow": [
+      "Transmog"
+    ],
+    "ShownLooksChanged": [
+      "Transmog"
+    ],
+    "SlotTypeFilter": [
+      "Transmog"
+    ],
+    "SlotTypes": [
+      "Transmog"
+    ],
+    "Start": [
+      "Transmog"
+    ],
+    "StartNewTransmogAlertAnimation": [
+      "Transmog"
+    ],
+    "StyleToast": [
+      "Transmog"
+    ],
+    "TileCameraCommand": [
+      "Transmog"
+    ],
+    "TilePreview": [
+      "Transmog"
+    ],
+    "ToString": [
+      "AIO_Client"
+    ],
+    "TryBackpack": [
+      "Transmog"
+    ],
+    "TryForm": [
+      "Transmog"
+    ],
+    "TryIllusion": [
+      "Transmog"
+    ],
+    "UpdateFilterButtons": [
+      "Transmog"
+    ],
+    "UpdateScript": [
+      "WarbandCamp"
+    ],
+    "UpdateSetList": [
+      "Transmog"
+    ],
+    "UpdateSlotGlow": [
+      "Transmog"
+    ],
+    "WeaponLinkForSlot": [
+      "Transmog"
+    ],
+    "WeaponLookForSlot": [
+      "Transmog"
+    ],
+    "aSend": [
+      "Transmog"
+    ],
+    "addTransmogAnim": [
+      "Transmog"
+    ],
+    "addWonItem": [
+      "Transmog"
+    ],
+    "byte": [
+      "Journal"
+    ],
+    "cacheItem": [
+      "Transmog"
+    ],
+    "calculateCost": [
+      "Transmog"
+    ],
+    "frameFromInvType": [
+      "Transmog"
+    ],
+    "getrange": [
+      "AIO_Client"
+    ],
+    "gettable": [
+      "AIO_Client"
+    ],
+    "hideItemBorders": [
+      "Transmog"
+    ],
+    "hideItems": [
+      "Transmog"
+    ],
+    "hidePagination": [
+      "Transmog"
+    ],
+    "hidePlayerItemsBorders": [
+      "Transmog"
+    ],
+    "popleft": [
+      "AIO_Client"
+    ],
+    "prepareAvailableTransmogs": [
+      "Transmog"
+    ],
+    "pushleft": [
+      "AIO_Client"
+    ],
+    "pushright": [
+      "AIO_Client"
+    ],
+    "renderAvailableTransmogs": [
+      "Transmog"
+    ],
+    "setProgressBar": [
+      "Transmog"
+    ],
+    "showPagination": [
+      "Transmog"
+    ],
+    "sub": [
+      "Journal",
+      "WarbandCamp",
+      "AIO_Client"
+    ],
+    "tableSize": [
+      "Transmog"
+    ],
+    "transmogStatus": [
+      "Transmog"
+    ],
+    "updateCost": [
+      "Transmog"
+    ],
+    "upper": [
+      "Journal"
+    ]
+  },
+  "missing_wow_api_suspects": {
+    "AchievementFrame_LoadUI": [
+      "Journal"
+    ],
+    "AchievementFrame_SelectAchievement": [
+      "Journal"
+    ],
+    "AutoCastShine_AutoCastStart": [
+      "Transmog"
+    ],
+    "AutoCastShine_AutoCastStop": [
+      "Transmog"
+    ],
+    "ChatEdit_InsertLink": [
+      "Journal",
+      "Transmog"
+    ],
+    "ChatFrame_AddChannel": [
+      "WarbandCamp"
+    ],
+    "ChatFrame_AddMessageEventFilter": [
+      "WarbandCamp"
+    ],
+    "ChatFrame_OpenChat": [
+      "Journal"
+    ],
+    "CloseDropDownMenus": [
+      "Journal"
+    ],
+    "CreateLuaEvent": [
+      "AIO_Client"
+    ],
+    "DressUpItemLink": [
+      "Journal"
+    ],
+    "DressUpTexturePath": [
+      "Transmog"
+    ],
+    "EasyMenu": [
+      "Journal",
+      "Transmog"
+    ],
+    "FauxScrollFrame_GetOffset": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp"
+    ],
+    "FauxScrollFrame_OnVerticalScroll": [
+      "Journal",
+      "Transmog"
+    ],
+    "FauxScrollFrame_SetOffset": [
+      "Journal",
+      "Transmog"
+    ],
+    "FauxScrollFrame_Update": [
+      "Journal",
+      "Transmog",
+      "WarbandCamp"
+    ],
+    "GameTooltip_ShowCompareItem": [
+      "Journal"
+    ],
+    "GetPlayersInWorld": [
+      "AIO_Client"
+    ],
+    "GetQuestDifficultyColor": [
+      "Journal"
+    ],
+    "GetSpellBookItemInfo": [
+      "WarbandCamp"
+    ],
+    "GetStateMapId": [
+      "AIO_Client"
+    ],
+    "GetVisibleQuality": [
+      "Transmog"
+    ],
+    "GetVisibleTexture": [
+      "Transmog"
+    ],
+    "HideUIPanel": [
+      "Transmog"
+    ],
+    "IsGMClient": [
+      "WarbandCamp"
+    ],
+    "LibStub": [
+      "AIO_Client"
+    ],
+    "LuaSrcDiet": [
+      "AIO_Client"
+    ],
+    "PanelTemplates_DeselectTab": [
+      "Journal"
+    ],
+    "PanelTemplates_SelectTab": [
+      "Journal"
+    ],
+    "PanelTemplates_TabResize": [
+      "Journal"
+    ],
+    "PrintInfo": [
+      "AIO_Client"
+    ],
+    "RegisterAddonMessagePrefix": [
+      "Transmog",
+      "AIO_Client",
+      "GuildLevels"
+    ],
+    "RegisterPlayerEvent": [
+      "AIO_Client"
+    ],
+    "RegisterServerEvent": [
+      "AIO_Client"
+    ],
+    "SetDesaturation": [
+      "Transmog"
+    ],
+    "ShowUIPanel": [
+      "Journal"
+    ],
+    "StaticPopup_Show": [
+      "Transmog"
+    ],
+    "TWFHookSetBagItem": [
+      "Transmog"
+    ],
+    "TWFHookSetInventoryItem": [
+      "Transmog"
+    ],
+    "UIDropDownMenu_AddButton": [
+      "Transmog"
+    ],
+    "UIDropDownMenu_CreateInfo": [
+      "Transmog"
+    ],
+    "UIDropDownMenu_Initialize": [
+      "Transmog"
+    ],
+    "UIDropDownMenu_SetText": [
+      "Transmog"
+    ],
+    "UIDropDownMenu_SetWidth": [
+      "Transmog"
+    ],
+    "Unescape": [
+      "Journal"
+    ],
+    "UnitIsGM": [
+      "WarbandCamp"
+    ]
+  }
+}
