@@ -41,7 +41,9 @@ jobs:
         run: rustup toolchain install && rustc -V
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
       - name: Targeted unit tests (benilla-formats, soulcore-client)
-        run: cargo test -p benilla-formats -p soulcore-client --lib
+        run: |
+          cargo test -p benilla-formats --lib
+          cargo test -p soulcore-client --bins
       - name: Targeted unit tests (benilla-app wrap & IME)
         run: cargo test -p benilla-app --lib -- ui_text::layout::wrap
       - name: Compile check soulcore-client player build

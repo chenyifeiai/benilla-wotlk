@@ -467,17 +467,17 @@ impl UiWalk {
             Taken::Ime(ref ime) => {
                 use bevy::window::Ime;
                 match ime {
-                    Ime::Enabled => {}
-                    Ime::Disabled => {
+                    Ime::Enabled { .. } => {}
+                    Ime::Disabled { .. } => {
                         p.capture.ime_composing = false;
                     }
-                    Ime::Preedit(text, _) => {
-                        p.capture.ime_composing = !text.is_empty();
+                    Ime::Preedit { value, .. } => {
+                        p.capture.ime_composing = !value.is_empty();
                     }
-                    Ime::Commit(text) => {
+                    Ime::Commit { value, .. } => {
                         p.capture.ime_composing = false;
-                        if !text.is_empty() && p.capture.typing {
-                            return last_lua!(|s| s.char_input(text));
+                        if !value.is_empty() && p.capture.typing {
+                            return last_lua!(|s| s.char_input(value));
                         }
                     }
                 }
