@@ -217,9 +217,7 @@ impl TextEngine {
         }
         #[cfg(target_os = "windows")]
         if cjk_loaded == 0
-            && benilla_formats::locale::client_locale()
-                .folder
-                .starts_with("zh")
+            && benilla_formats::client_locale().folder.starts_with("zh")
         {
             for sys_path in [
                 r"C:\Windows\Fonts\msyh.ttc",

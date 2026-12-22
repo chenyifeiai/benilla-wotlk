@@ -50,7 +50,6 @@ jobs:
         run: cargo check -p soulcore-client --no-default-features
 
   win-beta02:
-    needs: linux-gates
     runs-on: windows-latest
     timeout-minutes: 180
     defaults:
