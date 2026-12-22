@@ -275,6 +275,10 @@ pub fn dbc_strings(
 
 /// Copy each localized block's running-locale slot over its enUS slot, so that every DBC reader
 /// keeps reading the column it names; a no-op under enUS.
+///
+/// SoulCore hardening: if the running-locale slot points to an empty string (offset 0 or a leading
+/// NUL byte) or an out-of-bounds offset in the string block, keep the enUS slot as fallback so
+/// custom server rows that only populate enUS do not become blank.
 pub(crate) fn localize_dbc(path: &str, bytes: &mut [u8], slot: usize) {
     if slot == 0 {
         return;
@@ -297,20 +301,47 @@ pub(crate) fn localize_dbc(path: &str, bytes: &mut [u8], slot: usize) {
     if bytes.len() < 20 || &bytes[..4] != b"WDBC" {
         return;
     }
-    let word = |at: usize| {
-        u32::from_le_bytes([bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]]) as usize
+    let word = |buf: &[u8], at: usize| {
+        u32::from_le_bytes([buf[at], buf[at + 1], buf[at + 2], buf[at + 3]]) as usize
     };
-    let (rows, fields, size) = (word(4), word(8), word(12));
+    let (rows, fields, size, block_size) = (
+        word(bytes, 4),
+        word(bytes, 8),
+        word(bytes, 12),
+        word(bytes, 16),
+    );
     if size != fields * 4 {
         return;
     }
-    let end = 20 + rows * size;
-    let Some(table) = bytes.get_mut(20..end) else {
+    let Some(table_len) = rows.checked_mul(size) else {
         return;
     };
-    for row in table.chunks_exact_mut(size) {
+    let Some(end) = 20usize.checked_add(table_len) else {
+        return;
+    };
+    if bytes.len() < end {
+        return;
+    }
+    let block_end = end
+        .checked_add(block_size)
+        .unwrap_or(bytes.len())
+        .min(bytes.len());
+    let (table, rest) = bytes.split_at_mut(end);
+    let string_block = &rest[..block_end.saturating_sub(end)];
+    let Some(rows_bytes) = table.get_mut(20..end) else {
+        return;
+    };
+    for row in rows_bytes.chunks_exact_mut(size) {
         for &column in columns.iter().filter(|&&c| c + slot < fields) {
-            row.copy_within((column + slot) * 4..(column + slot) * 4 + 4, column * 4);
+            let src_at = (column + slot) * 4;
+            let src_off = word(row, src_at);
+            let has_text = src_off > 0
+                && string_block
+                    .get(src_off)
+                    .is_some_and(|&first_byte| first_byte != 0);
+            if has_text {
+                row.copy_within(src_at..src_at + 4, column * 4);
+            }
         }
     }
 }
@@ -430,11 +461,12 @@ mod tests {
         }
     }
 
-    /// One table with a localized column at 1: two rows of [id, slot 0, .., slot 15, flags].
-    fn wdbc(columns: usize, rows: &[Vec<u32>]) -> Vec<u8> {
+    /// One table with a localized column at 1: rows of [id, slot 0, .., slot 15, flags] plus a
+    /// string block.
+    fn wdbc_with_strings(columns: usize, rows: &[Vec<u32>], strings: &[u8]) -> Vec<u8> {
         let mut out = Vec::new();
         out.extend_from_slice(b"WDBC");
-        for v in [rows.len(), columns, columns * 4, 1] {
+        for v in [rows.len(), columns, columns * 4, strings.len()] {
             out.extend_from_slice(&(v as u32).to_le_bytes());
         }
         for row in rows {
@@ -442,16 +474,17 @@ mod tests {
                 out.extend_from_slice(&v.to_le_bytes());
             }
         }
-        out.push(0);
+        out.extend_from_slice(strings);
         out
     }
 
     #[test]
     fn the_running_slot_lands_on_the_enus_column() {
+        let strings = b"\0Hola\0";
         let mut row = vec![7u32; 18];
         row[1] = 0;
-        row[1 + 6] = 42;
-        let mut bytes = wdbc(18, &[row.clone()]);
+        row[1 + 6] = 1;
+        let mut bytes = wdbc_with_strings(18, &[row], strings);
         let untouched = bytes.clone();
 
         // enUS: nothing moves, and a table with no localized block is left alone.
@@ -467,10 +500,66 @@ mod tests {
             |b: &[u8], i: usize| u32::from_le_bytes(b[20 + i * 4..24 + i * 4].try_into().unwrap());
         assert_eq!(
             column(&bytes, 1),
-            42,
+            1,
             "the esES slot is read as the enUS one"
         );
-        assert_eq!(column(&bytes, 7), 42);
+        assert_eq!(column(&bytes, 7), 1);
         assert_eq!(column(&bytes, 0), 7);
+    }
+
+    #[test]
+    fn zhcn_falls_back_to_enus_when_target_slot_is_empty_or_invalid() {
+        // String block: 0="", 1="Darkmoon Island", 17="暗月小岛", 30=""
+        let mut strings = Vec::new();
+        strings.push(0); // off 0: empty
+        let en_off = strings.len() as u32;
+        strings.extend_from_slice(b"Darkmoon Island\0");
+        let zh_off = strings.len() as u32;
+        strings.extend_from_slice("暗月小岛".as_bytes());
+        strings.push(0);
+        let empty_off = strings.len() as u32;
+        strings.push(0);
+
+        let column = |b: &[u8], r: usize, i: usize| {
+            let at = 20 + r * (18 * 4) + i * 4;
+            u32::from_le_bytes(b[at..at + 4].try_into().unwrap())
+        };
+
+        // Row 0: both enUS and zhCN populated -> zhCN wins (slot 4)
+        let mut r0 = vec![0u32; 18];
+        r0[0] = 920;
+        r0[1] = en_off;
+        r0[1 + 4] = zh_off;
+
+        // Row 1: enUS populated, zhCN offset is 0 -> keep enUS fallback
+        let mut r1 = vec![0u32; 18];
+        r1[0] = 921;
+        r1[1] = en_off;
+        r1[1 + 4] = 0;
+
+        // Row 2: enUS populated, zhCN points to empty NUL string -> keep enUS fallback
+        let mut r2 = vec![0u32; 18];
+        r2[0] = 922;
+        r2[1] = en_off;
+        r2[1 + 4] = empty_off;
+
+        // Row 3: enUS populated, zhCN offset is out of bounds -> keep enUS fallback, no panic
+        let mut r3 = vec![0u32; 18];
+        r3[0] = 923;
+        r3[1] = en_off;
+        r3[1 + 4] = 9999;
+
+        // Row 4: both empty -> stays 0
+        let mut r4 = vec![0u32; 18];
+        r4[0] = 924;
+
+        let mut bytes = wdbc_with_strings(18, &[r0, r1, r2, r3, r4], &strings);
+        // `GameTips.dbc` has its localized string block starting at column 1.
+        localize_dbc("DBFilesClient\\GameTips.dbc", &mut bytes, 4);
+        assert_eq!(column(&bytes, 0, 1), zh_off);
+        assert_eq!(column(&bytes, 1, 1), en_off);
+        assert_eq!(column(&bytes, 2, 1), en_off);
+        assert_eq!(column(&bytes, 3, 1), en_off);
+        assert_eq!(column(&bytes, 4, 1), 0);
     }
 }
