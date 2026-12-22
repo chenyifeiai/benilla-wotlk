@@ -1,0 +1,80 @@
+name: SoulCore Beta 0.2 CI Gates & Windows Build
+
+on:
+  push:
+    branches: [exp/soulcore-beta-02]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: soulcore-beta02-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_BUILD_JOBS: 2
+      WOW_DATA: ""
+      BENILLA_ADDON_CORPUS: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Swap
+        run: >-
+          sudo fallocate -l 16G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile
+          && sudo swapon /mnt/swapfile
+      - name: System libraries
+        run: >-
+          sudo apt-get update -qq && sudo apt-get install -y -qq pkg-config libasound2-dev libudev-dev
+          libxkbcommon-x11-0 libxcursor1 libxrandr2 libxi6
+      - name: Toolchain
+        run: rustup toolchain install && rustc -V
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+      - name: Targeted unit tests (benilla-formats, soulcore-client)
+        run: cargo test -p benilla-formats -p soulcore-client --lib
+      - name: Targeted unit tests (benilla-app wrap & IME)
+        run: cargo test -p benilla-app --lib -- ui_text::layout::wrap
+      - name: Compile check soulcore-client player build
+        run: cargo check -p soulcore-client --no-default-features
+
+  win-beta02:
+    needs: linux-gates
+    runs-on: windows-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install && rustc -V
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+      - name: Build SoulCore Beta 0.2 Windows play binary
+        run: cargo build --profile play -p soulcore-client --no-default-features --target x86_64-pc-windows-msvc
+      - name: Stage artifact and record receipt
+        run: |
+          mkdir -p dist/soulcore-beta02
+          cp target/x86_64-pc-windows-msvc/play/soulcore-client.exe LICENSE-MIT LICENSE-APACHE dist/soulcore-beta02/
+          ls -lh dist/soulcore-beta02/soulcore-client.exe
+          sha256sum dist/soulcore-beta02/soulcore-client.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: soulcore-beta02-win64
+          path: dist/soulcore-beta02/
+          retention-days: 1
+          if-no-files-found: error
