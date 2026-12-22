@@ -1,0 +1,45 @@
+name: SoulCore Beta 0.1 Windows Play Build
+
+on:
+  push:
+    branches: [build/soulcore-beta-01]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beta-win-play-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-win-play:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install && rustc -V
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+      - name: Build Windows play binary
+        run: cargo build --profile play -p benilla --no-default-features --target x86_64-pc-windows-msvc
+      - name: Stage artifact and record receipt
+        run: |
+          mkdir -p dist/benilla-beta01
+          cp target/x86_64-pc-windows-msvc/play/benilla.exe LICENSE-MIT LICENSE-APACHE dist/benilla-beta01/
+          ls -lh dist/benilla-beta01/benilla.exe
+          sha256sum dist/benilla-beta01/benilla.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: benilla-soulcore-beta01-win64
+          path: dist/benilla-beta01/
+          retention-days: 1
+          if-no-files-found: error
