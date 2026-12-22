@@ -105,7 +105,23 @@ fn glob_match(pattern: &str, path: &str) -> bool {
 /// (the reference sorts descending with `strnicmp` and walks backwards). `files` are
 /// paths relative to `Data`, `/`-separated; they match case-insensitively and come back as found
 /// on disk. A missing required archive, or a present unsupported one, is an error.
+/// Whether `WOW_SKIP_ALTERNATE_MPQ` asks to skip `alternate.MPQ` instead of failing the chain.
+fn skip_alternate_mpq() -> bool {
+    std::env::var("WOW_SKIP_ALTERNATE_MPQ")
+        .ok()
+        .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+}
+
 fn mount_order(layout: &ArchiveLayout, files: &[String], locale: &str) -> Result<Vec<String>> {
+    mount_order_with_options(layout, files, locale, skip_alternate_mpq())
+}
+
+fn mount_order_with_options(
+    layout: &ArchiveLayout,
+    files: &[String],
+    locale: &str,
+    skip_unsupported: bool,
+) -> Result<Vec<String>> {
     let named = |p: &str| p.replace(LOCALE, locale);
     let find = |want: &str| {
         let want = named(want);
@@ -115,7 +131,9 @@ fn mount_order(layout: &ArchiveLayout, files: &[String], locale: &str) -> Result
             .cloned()
     };
     if let Some(found) = layout.unsupported.iter().find_map(|u| find(u)) {
-        bail!("{found} is mounted by a mechanism benilla does not implement");
+        if !skip_unsupported {
+            bail!("{found} is mounted by a mechanism benilla does not implement");
+        }
     }
     let mut order = Vec::new();
     for base in layout.base {
@@ -439,7 +457,15 @@ mod tests {
     fn wotlk_fails_on_alternate_mpq_rather_than_skip_it() {
         let mut files = wotlk_install();
         files.push("Alternate.MPQ".into());
-        assert!(mount_order(wotlk(), &files, "enUS").is_err());
+        assert!(mount_order_with_options(wotlk(), &files, "enUS", false).is_err());
+    }
+
+    #[test]
+    fn wotlk_can_skip_alternate_mpq_when_opted_in() {
+        let mut files = wotlk_install();
+        files.push("alternate.MPQ".into());
+        let order = mount_order_with_options(wotlk(), &files, "enUS", true).unwrap();
+        assert!(!order.iter().any(|f| f.eq_ignore_ascii_case("alternate.MPQ")));
     }
 
     #[test]

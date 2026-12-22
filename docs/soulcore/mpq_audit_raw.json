@@ -1,0 +1,549 @@
+{
+  "wow_data": "D:\\WoW335\\WowClient_3.3.5_12340_zhCN\\Data",
+  "alternate_mpq_present": true,
+  "alternate_mpq_size": 97256727,
+  "locale_zhcn_wow_ini": "[WoW Config]\r\nVersion=1\r\nCountry=CN\r\nLanguage=zh\r\nRegion=5",
+  "locale_zhcn_fonts": [
+    "Fonts\\ARIALN.TTF",
+    "Fonts\\FRIZQT__.TTF",
+    "Fonts\\ZYHei.ttf",
+    "Fonts\\ZYKai_C.ttf",
+    "Fonts\\ZYKai_T.ttf",
+    "[probed] Fonts\\ZYKai_T.TTF",
+    "[probed] Fonts\\ZYKai_C.TTF",
+    "[probed] Fonts\\ZYHei.TTF"
+  ],
+  "patches": {
+    "patch-7.MPQ": {
+      "exists": true,
+      "size_bytes": 378115554,
+      "size_mb": 360.6,
+      "listfile_count": 1321,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {
+        "azeroth": 41,
+        "development_nonweighted": 11,
+        "icecrowncitadel": 52,
+        "kalimdor": 49,
+        "northrend": 162,
+        "pvpzone03": 16,
+        "pvpzone04": 17,
+        "quarryoftears": 10
+      },
+      "map_920": null,
+      "m2_count": 251,
+      "wmo_count": 0,
+      "blp_count": 226,
+      "adt_count": 351,
+      "wdt_count": 2
+    },
+    "patch-C.MPQ": {
+      "exists": true,
+      "size_bytes": 224002768,
+      "size_mb": 213.63,
+      "listfile_count": 2433,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {},
+      "map_920": null,
+      "m2_count": 157,
+      "wmo_count": 0,
+      "blp_count": 858,
+      "adt_count": 0,
+      "wdt_count": 0
+    },
+    "patch-D.MPQ": {
+      "exists": true,
+      "size_bytes": 178741045,
+      "size_mb": 170.46,
+      "listfile_count": 392,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {
+        "afarmlands": 6,
+        "altarstorms": 8,
+        "blackcharcave": 3,
+        "demoncove": 4,
+        "elwynn": 6,
+        "expisland": 14,
+        "gnomecamp": 6,
+        "islandgeneric": 50,
+        "newman": 3,
+        "qualisland": 6,
+        "sandfury": 4,
+        "stonelog": 5,
+        "stonerun": 5
+      },
+      "map_920": null,
+      "m2_count": 0,
+      "wmo_count": 0,
+      "blp_count": 261,
+      "adt_count": 94,
+      "wdt_count": 13
+    },
+    "patch-M.MPQ": {
+      "exists": true,
+      "size_bytes": 757475393,
+      "size_mb": 722.38,
+      "listfile_count": 2462,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {},
+      "map_920": null,
+      "m2_count": 276,
+      "wmo_count": 0,
+      "blp_count": 1910,
+      "adt_count": 0,
+      "wdt_count": 0
+    },
+    "patch-R.MPQ": {
+      "exists": true,
+      "size_bytes": 403995688,
+      "size_mb": 385.28,
+      "listfile_count": 6475,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {},
+      "map_920": null,
+      "m2_count": 15,
+      "wmo_count": 0,
+      "blp_count": 5637,
+      "adt_count": 0,
+      "wdt_count": 0
+    },
+    "patch-T.MPQ": {
+      "exists": true,
+      "size_bytes": 381022717,
+      "size_mb": 363.37,
+      "listfile_count": 16698,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {},
+      "map_920": null,
+      "m2_count": 5947,
+      "wmo_count": 0,
+      "blp_count": 4804,
+      "adt_count": 0,
+      "wdt_count": 0
+    },
+    "zhCN/patch-zhCN-U.MPQ": {
+      "exists": true,
+      "size_bytes": 35744143,
+      "size_mb": 34.09,
+      "listfile_count": 1070,
+      "dbcs": [],
+      "fonts": [],
+      "maps_summary": {},
+      "map_920": null,
+      "m2_count": 6,
+      "wmo_count": 0,
+      "blp_count": 1044,
+      "adt_count": 0,
+      "wdt_count": 0
+    },
+    "zhCN/patch-zhCN-Z.MPQ": {
+      "exists": true,
+      "size_bytes": 10436201,
+      "size_mb": 9.95,
+      "listfile_count": 359,
+      "dbcs": [
+        {
+          "name": "DBFilesClient\\AreaTable.dbc",
+          "header": {
+            "rows": 2320,
+            "fields": 36,
+            "record_size": 144,
+            "string_block_size": 30905,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\BarberShopStyle.dbc",
+          "header": {
+            "rows": 547,
+            "fields": 40,
+            "record_size": 160,
+            "string_block_size": 2253,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CharacterFacialHairStyles.dbc",
+          "header": {
+            "rows": 758,
+            "fields": 8,
+            "record_size": 32,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CharBaseInfo.dbc",
+          "header": {
+            "rows": 138,
+            "fields": 2,
+            "record_size": 2,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CharHairGeosets.dbc",
+          "header": {
+            "rows": 618,
+            "fields": 6,
+            "record_size": 24,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CharHairTextures.dbc",
+          "header": {
+            "rows": 93,
+            "fields": 8,
+            "record_size": 32,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CharSections.dbc",
+          "header": {
+            "rows": 18305,
+            "fields": 10,
+            "record_size": 40,
+            "string_block_size": 1099430,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CharStartOutfit.dbc",
+          "header": {
+            "rows": 278,
+            "fields": 77,
+            "record_size": 296,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\ChrRaces.dbc",
+          "header": {
+            "rows": 30,
+            "fields": 69,
+            "record_size": 276,
+            "string_block_size": 1069,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CreatureDisplayInfo.dbc",
+          "header": {
+            "rows": 24989,
+            "fields": 16,
+            "record_size": 64,
+            "string_block_size": 65916,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CreatureDisplayInfoExtra.dbc",
+          "header": {
+            "rows": 15475,
+            "fields": 21,
+            "record_size": 84,
+            "string_block_size": 525415,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CreatureModelData.dbc",
+          "header": {
+            "rows": 1778,
+            "fields": 28,
+            "record_size": 112,
+            "string_block_size": 74217,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\CreatureSoundData.dbc",
+          "header": {
+            "rows": 1367,
+            "fields": 38,
+            "record_size": 152,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\DungeonEncounter.dbc",
+          "header": {
+            "rows": 623,
+            "fields": 23,
+            "record_size": 92,
+            "string_block_size": 7550,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\DungeonMap.dbc",
+          "header": {
+            "rows": 55,
+            "fields": 8,
+            "record_size": 32,
+            "string_block_size": 1,
+            "total_bytes": 1781
+          }
+        },
+        {
+          "name": "DBFilesClient\\EmotesTextSound.dbc",
+          "header": {
+            "rows": 596,
+            "fields": 5,
+            "record_size": 20,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\Faction.dbc",
+          "header": {
+            "rows": 402,
+            "fields": 57,
+            "record_size": 228,
+            "string_block_size": 16099,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\Item.dbc",
+          "header": {
+            "rows": 47690,
+            "fields": 8,
+            "record_size": 32,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\ItemDisplayInfo.dbc",
+          "header": {
+            "rows": 59537,
+            "fields": 25,
+            "record_size": 100,
+            "string_block_size": 1003483,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\ItemExtendedCost.dbc",
+          "header": {
+            "rows": 975,
+            "fields": 16,
+            "record_size": 64,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\LFGDungeons.dbc",
+          "header": {
+            "rows": 206,
+            "fields": 49,
+            "record_size": 196,
+            "string_block_size": 4208,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\LoadingScreens.dbc",
+          "header": {
+            "rows": 102,
+            "fields": 4,
+            "record_size": 16,
+            "string_block_size": 8175,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\Map.dbc",
+          "header": {
+            "rows": 148,
+            "fields": 66,
+            "record_size": 264,
+            "string_block_size": 7250,
+            "total_bytes": 46342
+          }
+        },
+        {
+          "name": "DBFilesClient\\MapDifficulty.dbc",
+          "header": {
+            "rows": 200,
+            "fields": 23,
+            "record_size": 92,
+            "string_block_size": 1731,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\NameGen.dbc",
+          "header": {
+            "rows": 6626,
+            "fields": 4,
+            "record_size": 16,
+            "string_block_size": 44996,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\ParticleColor.dbc",
+          "header": {
+            "rows": 170,
+            "fields": 10,
+            "record_size": 40,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\SkillLineAbility.dbc",
+          "header": {
+            "rows": 10539,
+            "fields": 14,
+            "record_size": 56,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\SkillRaceClassInfo.dbc",
+          "header": {
+            "rows": 241,
+            "fields": 8,
+            "record_size": 32,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\SoundEntries.dbc",
+          "header": {
+            "rows": 13232,
+            "fields": 30,
+            "record_size": 120,
+            "string_block_size": 899481,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\Spell.dbc",
+          "header": {
+            "rows": 50187,
+            "fields": 234,
+            "record_size": 936,
+            "string_block_size": 2364821,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\SpellIcon.dbc",
+          "header": {
+            "rows": 3546,
+            "fields": 2,
+            "record_size": 8,
+            "string_block_size": 138220,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\SpellVisual.dbc",
+          "header": {
+            "rows": 9407,
+            "fields": 32,
+            "record_size": 128,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\SpellVisualKit.dbc",
+          "header": {
+            "rows": 8664,
+            "fields": 38,
+            "record_size": 152,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\TalentTab.dbc",
+          "header": {
+            "rows": 33,
+            "fields": 24,
+            "record_size": 96,
+            "string_block_size": 737,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\VocalUISounds.dbc",
+          "header": {
+            "rows": 1158,
+            "fields": 7,
+            "record_size": 28,
+            "string_block_size": 1,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\WorldMapArea.dbc",
+          "header": {
+            "rows": 121,
+            "fields": 11,
+            "record_size": 44,
+            "string_block_size": 1658,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\WorldSafeLocs.dbc",
+          "header": {
+            "rows": 696,
+            "fields": 22,
+            "record_size": 88,
+            "string_block_size": 21196,
+            "total_bytes": 20
+          }
+        },
+        {
+          "name": "DBFilesClient\\ZoneMusic.dbc",
+          "header": {
+            "rows": 379,
+            "fields": 8,
+            "record_size": 32,
+            "string_block_size": 8688,
+            "total_bytes": 20
+          }
+        }
+      ],
+      "fonts": [],
+      "maps_summary": {},
+      "map_920": {
+        "id": 920,
+        "directory": "islandgeneric",
+        "name_enUS": "Darkmoon Island",
+        "name_zhCN": "暗月小岛",
+        "loading_screen_col61": 0,
+        "fields": 66
+      },
+      "m2_count": 0,
+      "wmo_count": 0,
+      "blp_count": 319,
+      "adt_count": 0,
+      "wdt_count": 0
+    }
+  }
+}
